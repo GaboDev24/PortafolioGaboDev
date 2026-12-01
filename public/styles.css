@@ -502,6 +502,67 @@ button { border: none; background: none; cursor: pointer; font: inherit; }
   margin-bottom: .8rem; text-transform: uppercase;
 }
 .bio__text { font-size: 1.02rem; color: var(--text-muted); line-height: 1.8; margin-bottom: .7rem; }
+.bio__link {
+  color: var(--red); text-decoration: none;
+  border-bottom: 1px dashed rgba(217,4,41,.5); transition: border-color .25s, color .25s;
+}
+.bio__link:hover { border-bottom-color: var(--red); }
+
+/* Formación, Títulos y Certificaciones */
+.edu-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-left: 3px solid var(--red); padding: 1rem 1.2rem;
+  margin-bottom: .9rem;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+}
+.edu-card__top {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: .5rem; margin-bottom: .45rem;
+}
+.edu-card__badge {
+  font-size: .58rem; letter-spacing: .16em; color: var(--red);
+  background: rgba(217,4,41,.08); border: 1px solid rgba(217,4,41,.35);
+  padding: .18rem .5rem;
+}
+.edu-card__inst {
+  font-size: .64rem; letter-spacing: .08em; color: var(--text-dim);
+  text-decoration: none; display: inline-flex; align-items: center; gap: .35rem;
+  transition: color .25s;
+}
+.edu-card__inst:hover { color: var(--red); }
+.edu-card__title {
+  font-family: var(--font-cond); font-size: 1.12rem; font-weight: 700;
+  color: var(--text); letter-spacing: .02em;
+}
+
+.titles-row {
+  display: flex; flex-wrap: wrap; gap: .65rem;
+}
+.title-badge {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .5rem .9rem; background: var(--bg-card);
+  border: 1px solid var(--border); color: var(--text);
+  font-family: var(--font-cond); font-size: .92rem; font-weight: 600;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  transition: border-color .25s, color .25s;
+}
+.title-badge i { color: var(--red); font-size: .85rem; }
+.title-badge:hover { border-color: var(--red); }
+
+.certs-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: .65rem;
+}
+.cert-item {
+  display: flex; align-items: center; gap: .65rem;
+  padding: .65rem .9rem; background: var(--bg-card);
+  border: 1px solid var(--border); color: var(--text-muted);
+  font-size: .88rem; line-height: 1.35;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+  transition: border-color .25s, color .25s, transform .25s;
+}
+.cert-item i { color: var(--red); font-size: .9rem; flex-shrink: 0; }
+.cert-item:hover { border-color: var(--red); color: var(--text); transform: translateY(-1px); }
 
 /* Skills */
 .skills-grid { display: flex; flex-direction: column; gap: 1.8rem; }
