@@ -531,23 +531,33 @@ button { border: none; background: none; cursor: pointer; font: inherit; }
 }
 .edu-card__inst:hover { color: var(--red); }
 .edu-card__title {
-  font-family: var(--font-cond); font-size: 1.12rem; font-weight: 700;
-  color: var(--text); letter-spacing: .02em;
+  font-family: var(--font-cond); font-size: 1.24rem; font-weight: 700;
+  color: var(--text); letter-spacing: .03em;
 }
 
 .titles-row {
-  display: flex; flex-wrap: wrap; gap: .65rem;
+  display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1rem;
 }
 .title-badge {
-  display: inline-flex; align-items: center; gap: .5rem;
-  padding: .5rem .9rem; background: var(--bg-card);
-  border: 1px solid var(--border); color: var(--text);
-  font-family: var(--font-cond); font-size: .92rem; font-weight: 600;
-  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
-  transition: border-color .25s, color .25s;
+  display: inline-flex; align-items: center; gap: .6rem;
+  padding: .65rem 1.2rem;
+  background: linear-gradient(135deg, rgba(217,4,41,.14), rgba(217,4,41,.04));
+  border: 1px solid rgba(217,4,41,.55);
+  border-left: 3px solid var(--red);
+  color: var(--text);
+  font-family: var(--font-cond); font-size: 1.05rem; font-weight: 700;
+  letter-spacing: .04em; text-transform: uppercase;
+  box-shadow: 0 0 14px rgba(217,4,41,.12);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  transition: border-color .25s, box-shadow .25s, transform .25s, background .25s;
 }
-.title-badge i { color: var(--red); font-size: .85rem; }
-.title-badge:hover { border-color: var(--red); }
+.title-badge i { color: var(--red); font-size: .95rem; }
+.title-badge:hover {
+  border-color: var(--red);
+  background: linear-gradient(135deg, rgba(217,4,41,.22), rgba(217,4,41,.08));
+  box-shadow: 0 0 20px rgba(217,4,41,.28);
+  transform: translateY(-2px);
+}
 
 .certs-grid {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
