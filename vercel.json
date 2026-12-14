@@ -1,9 +1,14 @@
 {
   "version": 2,
   "builds": [
+    { "src": "public/**", "use": "@vercel/static" },
+    { "src": "favicon.ico", "use": "@vercel/static" },
     { "src": "server.js", "use": "@vercel/node" }
   ],
   "routes": [
+    { "src": "/favicon.ico", "dest": "/favicon.ico" },
+    { "src": "/(img|audio)/(.+)", "dest": "/public/$1/$2" },
+    { "src": "/(styles\\.css|main\\.js)", "dest": "/public/$1" },
     { "src": "/(.*)", "dest": "/server.js" }
   ]
 }

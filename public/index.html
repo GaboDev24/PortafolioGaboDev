@@ -1,706 +1,547 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="light">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="GaboDev - Gabriel Leandro Reina. Programador Web, Desarrollador de Software, Full Stack Developer. Python, JavaScript, TypeScript, SQL, Node.js." />
+  <title>GaboDev | Gabriel Reina — Portafolio</title>
+  <meta name="description" content="Portafolio de Gabriel Reina (GaboDev). Programador Web, Desarrollador de Software y Técnico en Hardware y Software. Python, JavaScript, TypeScript, SQL, Node.js, IA." />
   <meta name="keywords" content="GaboDev, Gabriel Reina, Programador Web, Desarrollador de Software, Full Stack Developer, Python, JavaScript, TypeScript, SQL, Node.js, Portfolio" />
-  <title>GaboDev | Gabriel Leandro Reina</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&family=Barlow+Condensed:ital,wght@0,100;0,300;0,400;0,600;0,700;0,900;1,300&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Barlow+Condensed:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="preload" as="image" href="/img/retrato.png" />
+  <link rel="preload" as="image" href="/img/logo-mgs.png" />
+  <link rel="stylesheet" href="/styles.css" />
 </head>
-<body>
+<body data-screen="inicio">
 
-  <div class="scanlines" aria-hidden="true"></div>
-  <div class="noise-overlay" aria-hidden="true"></div>
+  <!-- Audio Assets -->
+  <audio id="sfx-start" src="/audio/presionar-start.wav" preload="auto"></audio>
+  <audio id="sfx-button" src="/audio/presionar-boton.wav" preload="auto"></audio>
+  <audio id="sfx-select" src="/audio/seleccion-de-boton.wav" preload="auto"></audio>
+  <audio id="sfx-back" src="/audio/volver-atras.wav" preload="auto"></audio>
+  <audio id="bgm-menu" src="/audio/musica.wav" preload="none" loop></audio>
 
-  <!-- ══ NAVEGACION ══ -->
-  <nav class="nav" id="navbar" role="navigation" aria-label="Navegacion principal">
-    <div class="nav__container">
+  <div class="mgs-viewport" id="mgs-viewport">
+    <div class="mgs-stage" id="mgs-stage">
 
-      <a href="#inicio" class="nav__logo" id="nav-logo" aria-label="GaboDev Inicio">
-        <span class="nav__logo-text">GABO<span class="nav__logo-accent">DEV</span></span>
-        <span class="nav__logo-sub">// FULL STACK DEV //</span>
-      </a>
-
-      <ul class="nav__links" id="nav-links" role="list">
-        <li><a href="#inicio"     class="nav__link active" id="nav-inicio"     data-label="01">Inicio</a></li>
-        <li><a href="#sobre"      class="nav__link"        id="nav-sobre"      data-label="02">Sobre Mi</a></li>
-        <li><a href="#portafolio" class="nav__link"        id="nav-portafolio" data-label="03">Portafolio</a></li>
-        <li><a href="#servicios"  class="nav__link"        id="nav-servicios"  data-label="04">Servicios</a></li>
-        <li><a href="#contacto"   class="nav__link"        id="nav-contacto"   data-label="05">Contacto</a></li>
-      </ul>
-
-      <div class="nav__controls">
-        <button class="nav__theme-toggle" id="theme-toggle" aria-label="Cambiar tema">
-          <i class="fa-solid fa-moon" id="theme-icon"></i>
-        </button>
-        <button class="nav__hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-
-    </div>
-  </nav>
-
-  <!-- ══ HERO ══ -->
-  <section class="hero" id="inicio" aria-label="Seccion principal">
-
-    <!-- HUD -->
-    <div class="hud hud--tl" aria-hidden="true">
-      <span class="hud__line"></span>
-      <span class="hud__text">SYS: ONLINE</span>
-    </div>
-    <div class="hud hud--tr" aria-hidden="true">
-      <span class="hud__text">LOC: ARGENTINA</span>
-      <span class="hud__line"></span>
-    </div>
-    <div class="hud hud--bl" aria-hidden="true">
-      <span class="hud__text mono">ID: GABODEV-24</span>
-    </div>
-    <div class="hud hud--br" aria-hidden="true">
-      <span class="hud__text mono">STATUS: ACTIVE</span>
-    </div>
-
-    <!-- Reticle -->
-    <div class="target-reticle" id="target-reticle" aria-hidden="true">
-      <div class="target-reticle__corner tl"></div>
-      <div class="target-reticle__corner tr"></div>
-      <div class="target-reticle__corner bl"></div>
-      <div class="target-reticle__corner br"></div>
-      <div class="target-reticle__cross-h"></div>
-      <div class="target-reticle__cross-v"></div>
-    </div>
-
-    <!-- Ink splashes (visible on both modes) -->
-    <div class="ink-bg" aria-hidden="true">
-      <svg class="ink-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <filter id="ink-rough">
-            <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="5" result="noise"/>
-            <feDisplacementMap in="SourceGraphic" in2="noise" scale="12" xChannelSelector="R" yChannelSelector="G"/>
-          </filter>
-          <filter id="ink-blur">
-            <feGaussianBlur stdDeviation="2"/>
-          </filter>
-        </defs>
-        <ellipse cx="260" cy="480" rx="300" ry="360" class="ink-shape" opacity="0.12" filter="url(#ink-rough)"/>
-        <ellipse cx="150" cy="110" rx="130" ry="85"  class="ink-shape" opacity="0.08" filter="url(#ink-rough)"/>
-        <ellipse cx="1100" cy="200" rx="150" ry="200" class="ink-shape" opacity="0.07" filter="url(#ink-rough)"/>
-        <ellipse cx="330" cy="430" rx="55" ry="55" fill="#D90429" opacity="0.18" filter="url(#ink-blur)"/>
-        <path d="M0 600 Q 200 550 600 620 T 1440 580" class="ink-stroke" stroke-width="160" fill="none" opacity="0.07" filter="url(#ink-rough)" stroke-linecap="round"/>
-        <path d="M-60 700 Q 300 680 700 730 T 1500 700" class="ink-stroke" stroke-width="70" fill="none" opacity="0.1" filter="url(#ink-rough)" stroke-linecap="round"/>
-        <circle cx="680" cy="150" r="18" class="ink-shape" opacity="0.12"/>
-        <circle cx="720" cy="180" r="9"  class="ink-shape" opacity="0.09"/>
-        <circle cx="640" cy="200" r="12" class="ink-shape" opacity="0.10"/>
-        <circle cx="750" cy="130" r="5"  fill="#D90429" opacity="0.85"/>
-        <circle cx="780" cy="160" r="7"  fill="#D90429" opacity="0.5"/>
-      </svg>
-    </div>
-
-    <!-- LOGO IMAGE (reemplaza el robot SVG) -->
-    <div class="hero__logo-wrap" aria-hidden="true">
-      <img
-        id="hero-logo-img"
-        src="img/negro.png"
-        alt="GaboDev Logo"
-        class="hero-logo-img"
-        onerror="this.style.opacity='0'"
-      />
-    </div>
-
-    <!-- Contenido principal -->
-    <div class="hero__content">
-      <div class="hero__tag mono">
-        <span class="hero__tag-dot"></span>
-        FULL STACK DEVELOPER // DESARROLLADOR DE SOFTWARE
-      </div>
-
-      <h1 class="hero__name" id="hero-name">
-        <span class="hero__name-line" data-text="GABODEV">GABODEV</span>
-      </h1>
-
-      <p class="hero__subtitle">
-        Programador Web <span class="accent">&bull;</span>
-        Desarrollador de Software
-      </p>
-
-      <div class="hero__divider" aria-hidden="true">
-        <span class="hero__divider-line"></span>
-        <span class="hero__divider-icon"><i class="fa-solid fa-crosshairs"></i></span>
-        <span class="hero__divider-line"></span>
-      </div>
-
-      <div class="hero__actions">
-        <a href="#portafolio" class="btn btn--primary" id="btn-portafolio">
-          <i class="fa-solid fa-folder-open"></i>
-          <span>Ver Portafolio</span>
-          <span class="btn__glitch" aria-hidden="true"></span>
-        </a>
-        <a href="#contacto" class="btn btn--outline" id="btn-contacto">
-          <i class="fa-solid fa-satellite-dish"></i>
-          <span>Contactame</span>
-        </a>
-        <a href="/cv" download class="btn btn--cv" id="btn-cv">
-          <i class="fa-solid fa-file-pdf"></i>
-          <span>Descargar CV</span>
-        </a>
-      </div>
-
-      <div class="hero__stats" aria-label="Estadisticas">
-        <div class="stat">
-          <span class="stat__num" data-count="4">0</span>
-          <span class="stat__label">Anos Exp.</span>
-        </div>
-        <div class="stat__sep" aria-hidden="true"></div>
-        <div class="stat">
-          <span class="stat__num" id="stat-projects" data-count="0">0</span>
-          <span class="stat__label">Proyectos</span>
-        </div>
-        <div class="stat__sep" aria-hidden="true"></div>
-        <div class="stat">
-          <span class="stat__num" data-count="5">0</span>
-          <span class="stat__label">Roles Act.</span>
+      <!-- ══ CAPAS DE FONDO COMPARTIDAS ══ -->
+      <div class="stage-bg" aria-hidden="true">
+        <div class="stage-bg__web"></div>
+        <div class="stage-bg__black"></div>
+        <div class="stage-bg__gray-col">
+          <div class="gray-col__label mono" id="vertical-label">INTRODUCTION</div>
+          <div class="gray-col__line"></div>
         </div>
       </div>
-    </div>
 
-    <div class="hero__scroll" aria-label="Desplazar hacia abajo">
-      <span class="hero__scroll-label mono">SCROLL</span>
-      <span class="hero__scroll-arrow"><i class="fa-solid fa-chevron-down"></i></span>
-    </div>
-  </section>
+      <!-- Vista previa de proyecto (izquierda en #proyectos) -->
+      <div class="project-preview-pane" id="project-preview-pane" aria-hidden="true">
+        <div class="preview-pane__media" id="preview-pane-media"></div>
+        <div class="preview-pane__vignette"></div>
+        <div class="preview-pane__info" id="preview-pane-info">
+          <span class="preview-pane__cat mono" id="preview-pane-cat"></span>
+          <h2 class="preview-pane__title" id="preview-pane-title"></h2>
+          <p class="preview-pane__desc" id="preview-pane-desc"></p>
+          <div class="preview-pane__tags" id="preview-pane-tags"></div>
+          <button class="preview-pane__cta mono" id="btn-open-detail" type="button">
+            <span>[ ENTER ] VER DETALLE DEL PROYECTO</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
 
-  <!-- ══ VISTAS PREVIAS DE TRABAJO (SHOWCASE CAROUSEL) ══ -->
-  <section class="work-showcase section" id="vistas-previas" aria-label="Vistas previas de trabajo" style="display:none">
-    <div class="section__header">
-      <span class="section__num mono">// RECON INTEL</span>
-      <h2 class="section__title">Parte de mi trabajo</h2>
-      <span class="section__line" aria-hidden="true"></span>
-    </div>
+      <!-- Retrato compartido (#inicio y #menu) -->
+      <div class="stage-portrait" id="stage-portrait" aria-hidden="true">
+        <img src="/img/retrato.png" alt="Retrato de Gabriel Reina (GaboDev)" class="stage-portrait__img" id="portrait-img" />
+      </div>
 
-    <!-- Contenedor del carrusel -->
-    <div class="showcase-carousel-wrapper">
-      <button class="showcase-nav-btn showcase-nav-btn--prev" id="showcase-prev" aria-label="Anterior">
-        <i class="fa-solid fa-chevron-left"></i>
+      <!-- Logo GABODEV! compartido (viaja de derecha a izquierda) -->
+      <div class="stage-logo" id="stage-logo" aria-hidden="true">
+        <img src="/img/logo-mgs.png" alt="GABODEV! Programador" class="stage-logo__img" />
+      </div>
+
+      <!-- Línea divisoria vertical x=1195 -->
+      <div class="stage-divider" id="stage-divider" aria-hidden="true"></div>
+
+      <!-- ══ PANTALLA 1: INICIO (#inicio) ══ -->
+      <section class="screen-inicio" id="screen-inicio" aria-label="Pantalla de título">
+        <div class="inicio-strips">
+          <div class="inicio-strip inicio-strip--title">
+            <span>Portafolio de GaboDev</span>
+          </div>
+          <div class="inicio-strip inicio-strip--ver">
+            <span>Ver.3.0.0</span>
+          </div>
+        </div>
+
+        <div class="inicio-red-bar" id="inicio-red-bar" role="button" tabindex="0" aria-label="Pulsa un botón para entrar al menú">
+          <span class="inicio-red-bar__text inicio-red-bar__text--desktop">PULSA UN BOTÓN</span>
+          <span class="inicio-red-bar__text inicio-red-bar__text--mobile" aria-hidden="true">Presiona la pantalla</span>
+        </div>
+
+        <button class="inicio-hitarea" id="inicio-hitarea" type="button" aria-label="Entrar al menú principal"></button>
+      </section>
+
+      <!-- ══ PANEL DERECHO COMPARTIDO (#menu y submenús) ══ -->
+      <main class="screen-panel" id="screen-panel" aria-live="polite">
+
+        <!-- Cabecera fija del panel (y: 0–310) -->
+        <header class="panel-header">
+          <div class="panel-header__ticks" aria-hidden="true">
+            <span class="tick tick--left"></span>
+            <span class="tick tick--mid"></span>
+            <span class="tick tick--right"></span>
+          </div>
+
+          <div class="panel-header__since">
+            <span class="since__label">Programando desde</span>
+            <span class="since__year" id="since-year" data-text="2022">2022</span>
+          </div>
+
+          <!-- Emblema negro.png translúcido rotatorio -->
+          <div class="panel-header__emblem" aria-hidden="true">
+            <img src="/img/negro.png" alt="" class="emblem-img" />
+          </div>
+
+          <!-- Signo de exclamación rojo -->
+          <div class="panel-header__bang" aria-hidden="true">!</div>
+
+          <!-- Microtexto y código de barras (submenús) -->
+          <div class="panel-header__meta" id="panel-header-meta">
+            <div class="meta__micro mono">
+              <span>GABODEV PORTFOLIO // FULL STACK SYSTEM</span>
+              <span>GABRIEL REINA // DEVELOPER</span>
+            </div>
+            <div class="meta__barcode-row">
+              <div class="barcode" aria-hidden="true"></div>
+              <span class="meta__counter mono" id="panel-counter">[ 001 ]</span>
+            </div>
+          </div>
+
+          <!-- Línea inferior con muesca a 45° -->
+          <svg class="panel-header__line" viewBox="0 0 725 26" preserveAspectRatio="none" aria-hidden="true">
+            <polyline points="0,24 410,24 434,4 725,4" fill="none" stroke="#111111" stroke-width="2" />
+          </svg>
+        </header>
+
+        <!-- Barra de título (solo en submenús) -->
+        <div class="panel-titlebar" id="panel-titlebar">
+          <div class="titlebar__left">
+            <span class="titlebar__tick" aria-hidden="true"></span>
+            <h1 class="titlebar__text" id="panel-title-text">Selección de Proyecto</h1>
+          </div>
+          <div class="titlebar__right">
+            <div class="project-filters" id="project-filters" role="tablist" aria-label="Filtrar proyectos por categoría">
+              <button class="chip-btn active" role="tab" aria-selected="true" data-filter="all">Todos</button>
+              <button class="chip-btn" role="tab" aria-selected="false" data-filter="programming">Programación</button>
+              <button class="chip-btn" role="tab" aria-selected="false" data-filter="web">Web</button>
+              <button class="chip-btn" role="tab" aria-selected="false" data-filter="design">Diseño</button>
+              <button class="chip-btn" role="tab" aria-selected="false" data-filter="video">Video</button>
+            </div>
+            <button class="back-btn mono" id="btn-back-menu" type="button" aria-label="Volver al menú principal">
+              <i class="fa-solid fa-chevron-left"></i>
+              <span>[ESC] MENÚ</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ── CONTENIDO DE PANTALLAS ── -->
+        <div class="panel-body">
+
+          <!-- 1. MENÚ PRINCIPAL (#menu) -->
+          <section class="panel-view active" id="view-menu" data-view="menu" aria-label="Menú principal">
+            <div class="menu-bio" id="menu-bio">
+              <p class="menu-bio__p">
+                Programador web y desarrollador de software orientado a la resolución de problemas y a la construcción de soluciones prácticas y escalables. Trabajo con Python, JavaScript y TypeScript tanto en frontend como en backend, con dominio de SQL y bases de datos.
+              </p>
+              <p class="menu-bio__p">
+                Cursando último año de la carrera Técnico Superior en Desarrollo de Software + IA en Instituto Nuevo Cuyo (incuyo.edu.ar), con experiencia real como QA Tester, Prompt Engineer y Ayudante de Cátedra.
+              </p>
+            </div>
+
+            <nav class="mgs-menu-wrap" aria-label="Opciones del menú">
+              <div class="mgs-menu__indicator" id="menu-indicator" aria-hidden="true">
+                <span class="mgs-menu__tab"></span>
+              </div>
+              <ul class="mgs-menu" id="mgs-menu" role="menu">
+                <li class="mgs-menu__item active" role="menuitem" tabindex="0" data-target="proyectos" data-index="0">
+                  <span>Portafolio</span>
+                </li>
+                <li class="mgs-menu__item" role="menuitem" tabindex="-1" data-target="formacion" data-index="1">
+                  <span>Formación y Títulos</span>
+                </li>
+                <li class="mgs-menu__item" role="menuitem" tabindex="-1" data-target="habilidades" data-index="2">
+                  <span>Habilidades Técnicas</span>
+                </li>
+                <li class="mgs-menu__item" role="menuitem" tabindex="-1" data-target="servicios" data-index="3">
+                  <span>Servicios</span>
+                </li>
+                <li class="mgs-menu__item" role="menuitem" tabindex="-1" data-target="cv" data-index="4">
+                  <span>CV</span>
+                </li>
+                <li class="mgs-menu__item" role="menuitem" tabindex="-1" data-target="contacto" data-index="5">
+                  <span>Contacto</span>
+                </li>
+              </ul>
+            </nav>
+
+            <div class="menu-hints mono" aria-hidden="true">
+              <span>[↑/↓] MOVER</span>
+              <span>[ENTER] SELECCIONAR</span>
+              <span>[ESC] TÍTULO</span>
+            </div>
+          </section>
+
+          <!-- 2. SELECCIÓN DE PROYECTO (#proyectos) -->
+          <section class="panel-view" id="view-proyectos" data-view="proyectos" aria-label="Selección de proyecto">
+            <div class="projects-wrap">
+              <div class="projects-rail" aria-hidden="true">
+                <div class="projects-rail__line"></div>
+                <div class="projects-rail__active" id="project-active-bar"></div>
+              </div>
+              <div class="projects-list" id="projects-list" role="listbox" aria-label="Lista de proyectos">
+                <div class="state-box mono" id="projects-loading">
+                  <i class="fa-solid fa-spinner fa-spin"></i>
+                  <span>CARGANDO REGISTROS DE PROYECTOS...</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. FORMACIÓN Y TÍTULOS (#formacion) -->
+          <section class="panel-view" id="view-formacion" data-view="formacion" aria-label="Formación y Títulos">
+            <div class="subtabs" id="formacion-tabs" role="tablist" aria-label="Secciones de formación">
+              <button class="subtab active" role="tab" aria-selected="true" data-tab="educacion">Educación</button>
+              <button class="subtab" role="tab" aria-selected="false" data-tab="titulos">Títulos</button>
+              <button class="subtab" role="tab" aria-selected="false" data-tab="certificaciones">Certificaciones</button>
+              <button class="subtab" role="tab" aria-selected="false" data-tab="idiomas">Idiomas</button>
+              <button class="subtab" role="tab" aria-selected="false" data-tab="experiencia">Experiencia</button>
+            </div>
+
+            <div class="subtab-panels">
+              <div class="subtab-panel active" data-panel="educacion">
+                <article class="mgs-card mgs-card--accent">
+                  <div class="mgs-card__top mono">
+                    <span class="badge-red">MARZO 2025 — EN CURSO (ÚLTIMO AÑO)</span>
+                    <a href="https://incuyo.edu.ar" target="_blank" rel="noopener" class="link-red">incuyo.edu.ar</a>
+                  </div>
+                  <h3 class="mgs-card__title">Técnico Superior en Desarrollo de Software + IA</h3>
+                  <p class="mgs-card__sub">Instituto Nuevo Cuyo (INCUYO)</p>
+                </article>
+                <article class="mgs-card">
+                  <div class="mgs-card__top mono">
+                    <span>2017 — 2021</span>
+                    <span>MENDOZA, ARGENTINA</span>
+                  </div>
+                  <h3 class="mgs-card__title">Bachiller en Ciencias Naturales</h3>
+                  <p class="mgs-card__sub">Escuela Secundaria Roberto Azzoni 4-050</p>
+                </article>
+              </div>
+
+              <div class="subtab-panel" data-panel="titulos">
+                <div class="titles-stack">
+                  <div class="mgs-card mgs-card--accent">
+                    <span class="mgs-card__tag mono">TÍTULO INTERMEDIO / PROFESIONAL</span>
+                    <h3 class="mgs-card__title">Programador Junior</h3>
+                  </div>
+                  <div class="mgs-card mgs-card--accent">
+                    <span class="mgs-card__tag mono">TÍTULO PROFESIONAL</span>
+                    <h3 class="mgs-card__title">Desarrollador Full Stack Junior</h3>
+                  </div>
+                </div>
+              </div>
+
+              <div class="subtab-panel" data-panel="certificaciones">
+                <div class="certs-list">
+                  <div class="mgs-card mgs-card--compact"><i class="fa-solid fa-microchip"></i><span>Técnico en Hardware y Software</span></div>
+                  <div class="mgs-card mgs-card--compact"><i class="fa-solid fa-diagram-project"></i><span>Análisis y Técnicas de Sistemas</span></div>
+                  <div class="mgs-card mgs-card--compact"><i class="fa-brands fa-linux"></i><span>Sistemas Operativos (Linux-Windows)</span></div>
+                  <div class="mgs-card mgs-card--compact"><i class="fa-solid fa-cloud"></i><span>Inteligencia Artificial en la Nube</span></div>
+                  <div class="mgs-card mgs-card--compact"><i class="fa-solid fa-briefcase"></i><span>Sistemas de Programación Pymes</span></div>
+                </div>
+              </div>
+
+              <div class="subtab-panel" data-panel="idiomas">
+                <div class="titles-stack">
+                  <div class="mgs-card mgs-card--accent">
+                    <span class="mgs-card__tag mono">NATIVO</span>
+                    <h3 class="mgs-card__title">Español</h3>
+                  </div>
+                  <div class="mgs-card">
+                    <span class="mgs-card__tag mono">NIVEL B1 — INTERMEDIO</span>
+                    <h3 class="mgs-card__title">Inglés</h3>
+                  </div>
+                </div>
+              </div>
+
+              <div class="subtab-panel" data-panel="experiencia">
+                <div class="exp-list">
+                  <article class="mgs-card mgs-card--accent">
+                    <div class="mgs-card__top mono"><span>2022 — ACTUALIDAD</span><span>FREELANCE</span></div>
+                    <h3 class="mgs-card__title">Desarrollador Web</h3>
+                    <p class="mgs-card__sub">Sitios web con CRUD y sistemas de registro con base de datos, con JavaScript, TypeScript y Python en back-end y front-end.</p>
+                  </article>
+                  <article class="mgs-card">
+                    <div class="mgs-card__top mono"><span>MARZO 2026 — ACTUALIDAD</span><span>INSTITUTO NUEVO CUYO</span></div>
+                    <h3 class="mgs-card__title">Desarrollador Web y Ayudante de Cátedra</h3>
+                    <p class="mgs-card__sub">Desarrollo y mantenimiento de incuyo.edu.ar, apoyo en clases y dictado de contenidos de Python, SQL e IA.</p>
+                  </article>
+                  <article class="mgs-card">
+                    <div class="mgs-card__top mono"><span>ENERO 2026 — ACTUALIDAD</span><span>SPIDER-WEB ARG / INCUYO</span></div>
+                    <h3 class="mgs-card__title">QA Tester</h3>
+                    <p class="mgs-card__sub">Detección y resolución de errores en JavaScript y TypeScript.</p>
+                  </article>
+                  <article class="mgs-card">
+                    <div class="mgs-card__top mono"><span>MAYO 2026 — ACTUALIDAD</span><span>FREELANCE</span></div>
+                    <h3 class="mgs-card__title">Profesor Particular de Programación</h3>
+                    <p class="mgs-card__sub">Clases de Python y bases de datos, presenciales y remotas.</p>
+                  </article>
+                  <article class="mgs-card">
+                    <div class="mgs-card__top mono"><span>2025 — ACTUALIDAD</span><span>FREELANCE</span></div>
+                    <h3 class="mgs-card__title">Prompt Engineer</h3>
+                    <p class="mgs-card__sub">Escritura y optimización de código asistido por IA en Python, JavaScript y TypeScript.</p>
+                  </article>
+                  <article class="mgs-card">
+                    <div class="mgs-card__top mono"><span>2023 — ACTUALIDAD</span><span>SPIDER-WEB ARG</span></div>
+                    <h3 class="mgs-card__title">Fundador y Desarrollador</h3>
+                    <p class="mgs-card__sub">Desarrollo de soluciones web, automatización e infraestructura digital.</p>
+                  </article>
+                </div>
+              </div>
+            </div>
+            <div class="subtab-hint mono">[←/→] CAMBIAR PESTAÑA</div>
+          </section>
+
+          <!-- 4. HABILIDADES TÉCNICAS (#habilidades) -->
+          <section class="panel-view" id="view-habilidades" data-view="habilidades" aria-label="Habilidades Técnicas">
+            <div class="skills-scroll">
+              <div class="skill-cat">
+                <h3 class="skill-cat__title mono">// FRONTEND</h3>
+                <div class="skill-row"><div class="skill-row__head"><span>HTML5 / CSS3</span><span class="mono">95%</span></div><div class="skill-row__track"><div class="skill-row__fill" style="--w:95%"></div></div></div>
+                <div class="skill-row"><div class="skill-row__head"><span>JavaScript</span><span class="mono">98%</span></div><div class="skill-row__track"><div class="skill-row__fill" style="--w:98%"></div></div></div>
+                <div class="skill-row"><div class="skill-row__head"><span>React</span><span class="mono">95%</span></div><div class="skill-row__track"><div class="skill-row__fill" style="--w:95%"></div></div></div>
+                <div class="skill-row"><div class="skill-row__head"><span>TypeScript</span><span class="mono">80%</span></div><div class="skill-row__track"><div class="skill-row__fill" style="--w:80%"></div></div></div>
+              </div>
+
+              <div class="skill-cat">
+                <h3 class="skill-cat__title mono">// BACKEND Y BASES DE DATOS</h3>
+                <div class="skill-row"><div class="skill-row__head"><span>Python</span><span class="mono">98%</span></div><div class="skill-row__track"><div class="skill-row__fill" style="--w:98%"></div></div></div>
+                <div class="skill-row"><div class="skill-row__head"><span>Node.js</span><span class="mono">98%</span></div><div class="skill-row__track"><div class="skill-row__fill" style="--w:98%"></div></div></div>
+                <div class="skill-row"><div class="skill-row__head"><span>SQL / Bases de datos relacionales y no relacionales (MongoDB)</span><span class="mono">80%</span></div><div class="skill-row__track"><div class="skill-row__fill" style="--w:80%"></div></div></div>
+                <div class="skill-row"><div class="skill-row__head"><span>APIs</span><span class="mono">85%</span></div><div class="skill-row__track"><div class="skill-row__fill" style="--w:85%"></div></div></div>
+                <div class="skill-row"><div class="skill-row__head"><span>Git / GitHub / Linux</span><span class="mono">78%</span></div><div class="skill-row__track"><div class="skill-row__fill" style="--w:78%"></div></div></div>
+                <div class="skill-row"><div class="skill-row__head"><span>Docker</span><span class="mono">75%</span></div><div class="skill-row__track"><div class="skill-row__fill" style="--w:75%"></div></div></div>
+                <div class="skill-row"><div class="skill-row__head"><span>Java</span><span class="mono">20%</span></div><div class="skill-row__track"><div class="skill-row__fill" style="--w:20%"></div></div></div>
+                <div class="skill-row"><div class="skill-row__head"><span>C++</span><span class="mono">15%</span></div><div class="skill-row__track"><div class="skill-row__fill" style="--w:15%"></div></div></div>
+              </div>
+
+              <div class="skill-cat">
+                <h3 class="skill-cat__title mono">// IA Y QA</h3>
+                <div class="skill-row"><div class="skill-row__head"><span>IA / LLMs</span><span class="mono">95%</span></div><div class="skill-row__track"><div class="skill-row__fill" style="--w:95%"></div></div></div>
+                <div class="skill-row"><div class="skill-row__head"><span>Buenas prácticas de programación asistida por IA</span><span class="mono">92%</span></div><div class="skill-row__track"><div class="skill-row__fill" style="--w:92%"></div></div></div>
+                <div class="skill-row"><div class="skill-row__head"><span>QA Testing (JS / TS)</span><span class="mono">78%</span></div><div class="skill-row__track"><div class="skill-row__fill" style="--w:78%"></div></div></div>
+                <div class="skill-row"><div class="skill-row__head"><span>N8N / Automatizaciones</span><span class="mono">85%</span></div><div class="skill-row__track"><div class="skill-row__fill" style="--w:85%"></div></div></div>
+              </div>
+
+              <div class="skill-cat">
+                <h3 class="skill-cat__title mono">// DISEÑO Y VIDEO</h3>
+                <div class="skill-row"><div class="skill-row__head"><span>Photoshop / Illustrator</span><span class="mono">88%</span></div><div class="skill-row__track"><div class="skill-row__fill" style="--w:88%"></div></div></div>
+                <div class="skill-row"><div class="skill-row__head"><span>Premiere / Sony Vegas</span><span class="mono">83%</span></div><div class="skill-row__track"><div class="skill-row__fill" style="--w:83%"></div></div></div>
+              </div>
+
+              <div class="skill-cat">
+                <h3 class="skill-cat__title mono">// HARDWARE, INFRAESTRUCTURA Y HERRAMIENTAS</h3>
+                <div class="chips-grid">
+                  <span class="mgs-chip">Arduino</span>
+                  <span class="mgs-chip">Electrónica</span>
+                  <span class="mgs-chip">Mantenimiento de Hardware y Software</span>
+                  <span class="mgs-chip">Kubernetes</span>
+                  <span class="mgs-chip">Infraestructura</span>
+                  <span class="mgs-chip">Visual Studio Code</span>
+                  <span class="mgs-chip">Desarrollo de Videojuegos</span>
+                </div>
+              </div>
+
+              <div class="skill-cat">
+                <h3 class="skill-cat__title mono">// OTRAS HABILIDADES</h3>
+                <div class="chips-grid">
+                  <span class="mgs-chip mgs-chip--red">Trabajo remoto</span>
+                  <span class="mgs-chip mgs-chip--red">Resolución de problemas</span>
+                  <span class="mgs-chip mgs-chip--red">Trabajo en equipo</span>
+                  <span class="mgs-chip mgs-chip--red">Proactividad</span>
+                  <span class="mgs-chip mgs-chip--red">Puntualidad</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. SERVICIOS (#servicios) -->
+          <section class="panel-view" id="view-servicios" data-view="servicios" aria-label="Servicios">
+            <div class="services-grid">
+              <article class="mgs-card mgs-card--accent">
+                <div class="mgs-card__top mono"><span>01</span><i class="fa-solid fa-laptop-code"></i></div>
+                <h3 class="mgs-card__title">Desarrollo Web Full Stack</h3>
+                <p class="mgs-card__sub">Sitios y aplicaciones web completas con funcionalidades CRUD, sistemas de registro y paneles de administración.</p>
+              </article>
+              <article class="mgs-card">
+                <div class="mgs-card__top mono"><span>02</span><i class="fa-solid fa-code"></i></div>
+                <h3 class="mgs-card__title">Desarrollo de Software &amp; APIs</h3>
+                <p class="mgs-card__sub">Soluciones en Python, JavaScript y TypeScript. APIs REST, automatización, SQL/MongoDB y QA Testing.</p>
+              </article>
+              <article class="mgs-card">
+                <div class="mgs-card__top mono"><span>03</span><i class="fa-solid fa-chalkboard-user"></i></div>
+                <h3 class="mgs-card__title">Clases Particulares de Programación</h3>
+                <p class="mgs-card__sub">Clases de Python, bases de datos SQL e introducción al desarrollo web. Modalidad presencial y remota.</p>
+              </article>
+              <article class="mgs-card">
+                <div class="mgs-card__top mono"><span>04</span><i class="fa-solid fa-pen-ruler"></i></div>
+                <h3 class="mgs-card__title">Diseño Gráfico</h3>
+                <p class="mgs-card__sub">Identidad visual, logotipos, banners, flyers y material gráfico digital e impreso con Photoshop e Illustrator.</p>
+              </article>
+              <article class="mgs-card">
+                <div class="mgs-card__top mono"><span>05</span><i class="fa-solid fa-clapperboard"></i></div>
+                <h3 class="mgs-card__title">Edición de Video</h3>
+                <p class="mgs-card__sub">Edición audiovisual para redes sociales, Reels, YouTube y publicidad con Premiere y Sony Vegas.</p>
+              </article>
+              <article class="mgs-card">
+                <div class="mgs-card__top mono"><span>06</span><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                <h3 class="mgs-card__title">Soporte Técnico</h3>
+                <p class="mgs-card__sub">Diagnóstico, reparación de hardware y software, formateo e instalación Linux/Windows y optimización.</p>
+              </article>
+            </div>
+          </section>
+
+          <!-- 6. VISOR DE CV (#cv) -->
+          <section class="panel-view" id="view-cv" data-view="cv" aria-label="Curriculum Vitae">
+            <div class="cv-viewer-wrap">
+              <div class="cv-frame">
+                <iframe id="cv-iframe" title="Curriculum Vitae de Gabriel Reina" src="about:blank"></iframe>
+              </div>
+              <div class="cv-fallback">
+                <p class="mono">¿No se visualiza el visor integrado en tu dispositivo?</p>
+                <a href="/cv" target="_blank" rel="noopener" class="mgs-btn mgs-btn--red">
+                  <i class="fa-solid fa-up-right-from-square"></i>
+                  <span>Abrir CV</span>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <!-- 7. CONTACTO (#contacto) -->
+          <section class="panel-view" id="view-contacto" data-view="contacto" aria-label="Contacto">
+            <div class="contact-layout">
+              <div class="contact-meta">
+                <div class="contact-terminal">
+                  <div class="terminal__line mono"><span class="accent">&gt;</span> GABRIEL REINA // MENDOZA, ARGENTINA</div>
+                  <div class="terminal__line mono"><span class="accent">&gt;</span> DISPONIBLE PARA TRABAJO REMOTO</div>
+                  <div class="terminal__line mono"><span class="accent">&gt;</span> <span id="terminal-typing"></span><span class="cursor">_</span></div>
+                </div>
+
+                <div class="contact-links">
+                  <a href="mailto:gabrielreina052@gmail.com" class="contact-link">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>gabrielreina052@gmail.com</span>
+                  </a>
+                  <a href="tel:+542615562919" class="contact-link">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>(+54) 261 556-2919</span>
+                  </a>
+                  <a href="https://wa.me/5492615562919" target="_blank" rel="noopener" class="contact-link">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>WhatsApp</span>
+                  </a>
+                  <a href="https://github.com/GaboDev24" target="_blank" rel="noopener" class="contact-link">
+                    <i class="fa-brands fa-github"></i>
+                    <span>GitHub</span>
+                  </a>
+                  <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="contact-link">
+                    <i class="fa-brands fa-linkedin"></i>
+                    <span>LinkedIn</span>
+                  </a>
+                  <a href="https://t.me" target="_blank" rel="noopener" class="contact-link">
+                    <i class="fa-brands fa-telegram"></i>
+                    <span>Telegram</span>
+                  </a>
+                  <a href="https://www.instagram.com/gabodev24/" target="_blank" rel="noopener" class="contact-link">
+                    <i class="fa-brands fa-instagram"></i>
+                    <span>Instagram</span>
+                  </a>
+                  <a href="https://portafolio-gabo-dev.vercel.app" target="_blank" rel="noopener" class="contact-link">
+                    <i class="fa-solid fa-globe"></i>
+                    <span>portafolio-gabo-dev.vercel.app</span>
+                  </a>
+                </div>
+              </div>
+
+              <form class="contact-form" id="contact-form" novalidate>
+                <div class="form-row">
+                  <label class="mono" for="contact-name">// IDENTIFÍCATE</label>
+                  <input type="text" id="contact-name" name="name" placeholder="Nombre completo" required />
+                </div>
+                <div class="form-row">
+                  <label class="mono" for="contact-email">// CORREO DE RESPUESTA</label>
+                  <input type="email" id="contact-email" name="email" placeholder="Email" required />
+                </div>
+                <div class="form-row">
+                  <label class="mono" for="contact-subject">// ASUNTO</label>
+                  <input type="text" id="contact-subject" name="subject" placeholder="Asunto" />
+                </div>
+                <div class="form-row">
+                  <label class="mono" for="contact-message">// TRANSMITIR MENSAJE</label>
+                  <textarea id="contact-message" name="message" rows="3" placeholder="Mensaje..." required></textarea>
+                </div>
+                <button type="submit" class="mgs-btn mgs-btn--red" id="btn-send">
+                  <i class="fa-solid fa-paper-plane"></i>
+                  <span>Enviar Mensaje</span>
+                </button>
+                <div class="form-status mono" id="form-status" aria-live="polite"></div>
+              </form>
+            </div>
+          </section>
+
+        </div>
+      </main>
+
+      <!-- Control discreto de audio -->
+      <button class="audio-toggle" id="audio-toggle" type="button" aria-label="Silenciar audio" title="Audio: ON">
+        <i class="fa-solid fa-volume-high" id="audio-icon"></i>
       </button>
 
-      <div class="showcase-track-container" id="showcase-container">
-        <div class="showcase-track" id="showcase-track">
-          <div class="showcase-loading mono" id="showcase-loading">
-            <i class="fa-solid fa-spinner fa-spin"></i>
-            <span>CARGANDO REGISTROS DE TRABAJO...</span>
+      <!-- Cortina de transición -->
+      <div class="mgs-wipe" id="mgs-wipe" aria-hidden="true">
+        <div class="mgs-wipe__flash"></div>
+        <div class="mgs-wipe__bar"></div>
+      </div>
+
+      <!-- Modal detalle de proyecto -->
+      <div class="project-modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+        <div class="project-modal__backdrop" id="modal-backdrop"></div>
+        <div class="project-modal__box">
+          <div class="project-modal__head">
+            <div>
+              <span class="project-modal__cat mono" id="modal-cat"></span>
+              <h2 class="project-modal__title" id="modal-title"></h2>
+            </div>
+            <button class="project-modal__close mono" id="modal-close" type="button" aria-label="Cerrar detalle">
+              <span>[ESC] CERRAR</span>
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+          <div class="project-modal__media" id="modal-media"></div>
+          <div class="project-modal__body">
+            <p class="project-modal__desc" id="modal-desc"></p>
+            <div class="project-modal__tags" id="modal-tags"></div>
+            <div class="project-modal__links" id="modal-links"></div>
           </div>
         </div>
       </div>
 
-      <button class="showcase-nav-btn showcase-nav-btn--next" id="showcase-next" aria-label="Siguiente">
-        <i class="fa-solid fa-chevron-right"></i>
-      </button>
-    </div>
-
-    <div class="showcase-indicators" id="showcase-indicators"></div>
-  </section>
-
-  <!-- ══ SOBRE MI ══ -->
-  <section class="about section" id="sobre" aria-label="Sobre mi">
-    <div class="section__header">
-      <span class="section__num mono">02</span>
-      <h2 class="section__title">Sobre Mi</h2>
-      <span class="section__line" aria-hidden="true"></span>
-    </div>
-
-    <div class="about__container">
-
-      <!-- Ficha personal (izquierda) -->
-      <div class="about__dossier">
-        <div class="dossier__card">
-          <div class="dossier__label mono">PERFIL PROFESIONAL</div>
-          <div class="dossier__stamp">DEV</div>
-
-          <!-- ESPACIO PARA FOTO -->
-          <div class="dossier__photo">
-            <div class="dossier__photo-inner">
-              <img
-                src="img/foto.jpg"
-                alt="Gabriel Leandro Reina"
-                class="profile-photo"
-                id="profile-photo"
-                onerror="this.style.display='none'; document.getElementById('photo-fallback').style.display='flex';"
-              />
-              <div class="photo-fallback" id="photo-fallback">
-                <i class="fa-solid fa-user-secret"></i>
-                <span class="mono photo-fallback__label">FOTO.JPG</span>
-              </div>
-            </div>
-            <div class="dossier__photo-frame" aria-hidden="true"></div>
-          </div>
-
-          <div class="dossier__id">
-            <div class="dossier__row">
-              <span class="dossier__key mono">NOMBRE</span>
-              <span class="dossier__val">Gabriel L. Reina</span>
-            </div>
-            <div class="dossier__row">
-              <span class="dossier__key mono">CODIGO</span>
-              <span class="dossier__val">GaboDev</span>
-            </div>
-            <div class="dossier__row">
-              <span class="dossier__key mono">UBICACION</span>
-              <span class="dossier__val">Argentina</span>
-            </div>
-            <div class="dossier__row">
-              <span class="dossier__key mono">ESTADO</span>
-              <span class="dossier__val status-active">ACTIVO</span>
-            </div>
-            <div class="dossier__row">
-              <span class="dossier__key mono">NIVEL</span>
-              <span class="dossier__val accent">NIVEL 5</span>
-            </div>
-          </div>
-
-          <div class="dossier__socials">
-            <a href="https://github.com/GaboDev24" target="_blank" rel="noopener" class="social-link" id="social-github" aria-label="GitHub">
-              <i class="fa-brands fa-github"></i>
-              <span>GaboDev24</span>
-            </a>
-            <a href="https://www.instagram.com/gabodev24/" target="_blank" rel="noopener" class="social-link" id="social-instagram" aria-label="Instagram">
-              <i class="fa-brands fa-instagram"></i>
-              <span>gabodev24</span>
-            </a>
-          </div>
-
-          <div class="dossier__cv">
-            <a href="/cv" download class="btn btn--cv btn--full" id="btn-cv-dossier">
-              <i class="fa-solid fa-file-pdf"></i>
-              <span>Descargar CV</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Bio (derecha) -->
-      <div class="about__bio">
-        <div class="bio__section">
-          <h3 class="bio__heading mono">// ACERCA DE MÍ</h3>
-          <p class="bio__text">
-            Programador web y desarrollador de software orientado a la resolución de problemas
-            y a la construcción de soluciones prácticas y escalables. Trabajo con Python,
-            JavaScript y TypeScript tanto en frontend como en backend, con dominio de SQL
-            y bases de datos.
-          </p>
-          <p class="bio__text">
-            Cursando último año de la carrera <strong>Técnico Superior en Desarrollo de Software + IA</strong>
-            en <a href="https://incuyo.edu.ar" target="_blank" rel="noopener" class="bio__link">Instituto Nuevo Cuyo (incuyo.edu.ar)</a>,
-            con experiencia real como QA Tester, Prompt Engineer y Ayudante de Cátedra.
-            Complemento mi perfil técnico con habilidades en Diseño Gráfico y Edición de Video
-            para entregar productos digitales con visión integral.
-          </p>
-        </div>
-
-        <div class="bio__section">
-          <h3 class="bio__heading mono">// FORMACIÓN Y TÍTULOS</h3>
-          <div class="edu-card">
-            <div class="edu-card__top">
-              <span class="edu-card__badge mono">EN CURSO // ÚLTIMO AÑO</span>
-              <a href="https://incuyo.edu.ar" target="_blank" rel="noopener" class="edu-card__inst mono">
-                <i class="fa-solid fa-building-columns"></i> Instituto Nuevo Cuyo (incuyo.edu.ar)
-              </a>
-            </div>
-            <div class="edu-card__title">Técnico Superior en Desarrollo de Software + IA</div>
-          </div>
-
-          <div class="titles-row" aria-label="Títulos">
-            <div class="title-badge">
-              <i class="fa-solid fa-terminal"></i>
-              <span>Programador Junior</span>
-            </div>
-            <div class="title-badge">
-              <i class="fa-solid fa-layer-group"></i>
-              <span>Desarrollador Full Stack Junior</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="bio__section">
-          <h3 class="bio__heading mono">// CERTIFICACIONES</h3>
-          <div class="certs-grid">
-            <div class="cert-item">
-              <i class="fa-solid fa-microchip"></i>
-              <span>Técnico en Hardware y Software</span>
-            </div>
-            <div class="cert-item">
-              <i class="fa-brands fa-linux"></i>
-              <span>Sistemas Operativos (Linux-Windows)</span>
-            </div>
-            <div class="cert-item">
-              <i class="fa-solid fa-briefcase"></i>
-              <span>Sistemas de programación Pymes</span>
-            </div>
-            <div class="cert-item">
-              <i class="fa-solid fa-diagram-project"></i>
-              <span>Análisis y Técnicas de Sistemas</span>
-            </div>
-            <div class="cert-item">
-              <i class="fa-solid fa-cloud"></i>
-              <span>Inteligencia Artificial en la Nube</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="bio__section">
-          <h3 class="bio__heading mono">// HABILIDADES TÉCNICAS</h3>
-          <div class="skills-grid">
-
-            <div class="skill-group">
-              <div class="skill-group__label">
-                <i class="fa-solid fa-display"></i><span>Frontend Development</span>
-              </div>
-              <div class="skill-bar"><div class="skill-bar__label"><span>HTML / CSS</span><span class="skill-bar__pct">95%</span></div><div class="skill-bar__track"><div class="skill-bar__fill" style="--w:95%"></div></div></div>
-              <div class="skill-bar"><div class="skill-bar__label"><span>JavaScript</span><span class="skill-bar__pct">98%</span></div><div class="skill-bar__track"><div class="skill-bar__fill" style="--w:98%"></div></div></div>
-              <div class="skill-bar"><div class="skill-bar__label"><span>React</span><span class="skill-bar__pct">95%</span></div><div class="skill-bar__track"><div class="skill-bar__fill" style="--w:95%"></div></div></div>
-              <div class="skill-bar"><div class="skill-bar__label"><span>TypeScript</span><span class="skill-bar__pct">80%</span></div><div class="skill-bar__track"><div class="skill-bar__fill" style="--w:80%"></div></div></div>
-            </div>
-
-            <div class="skill-group">
-              <div class="skill-group__label">
-                <i class="fa-solid fa-server"></i><span>Backend &amp; Bases de Datos</span>
-              </div>
-              <div class="skill-bar"><div class="skill-bar__label"><span>Python</span><span class="skill-bar__pct">98%</span></div><div class="skill-bar__track"><div class="skill-bar__fill" style="--w:98%"></div></div></div>
-              <div class="skill-bar"><div class="skill-bar__label"><span>Node.js</span><span class="skill-bar__pct">98%</span></div><div class="skill-bar__track"><div class="skill-bar__fill" style="--w:98%"></div></div></div>
-              <div class="skill-bar"><div class="skill-bar__label"><span>SQL / MongoDB</span><span class="skill-bar__pct">80%</span></div><div class="skill-bar__track"><div class="skill-bar__fill" style="--w:80%"></div></div></div>
-              <div class="skill-bar"><div class="skill-bar__label"><span>Consumo de APIs</span><span class="skill-bar__pct">85%</span></div><div class="skill-bar__track"><div class="skill-bar__fill" style="--w:85%"></div></div></div>
-              <div class="skill-bar"><div class="skill-bar__label"><span>Git / Linux</span><span class="skill-bar__pct">78%</span></div><div class="skill-bar__track"><div class="skill-bar__fill" style="--w:78%"></div></div></div>
-              <div class="skill-bar"><div class="skill-bar__label"><span>Docker / Kubernetes</span><span class="skill-bar__pct">75%</span></div><div class="skill-bar__track"><div class="skill-bar__fill" style="--w:75%"></div></div></div>
-              <div class="skill-bar"><div class="skill-bar__label"><span>Java</span><span class="skill-bar__pct">20%</span></div><div class="skill-bar__track"><div class="skill-bar__fill" style="--w:20%"></div></div></div>
-              <div class="skill-bar"><div class="skill-bar__label"><span>C++</span><span class="skill-bar__pct">15%</span></div><div class="skill-bar__track"><div class="skill-bar__fill" style="--w:15%"></div></div></div>
-            </div>
-
-            <div class="skill-group">
-              <div class="skill-group__label">
-                <i class="fa-solid fa-brain"></i><span>IA &amp; QA</span>
-              </div>
-              <div class="skill-bar"><div class="skill-bar__label"><span>Prompt Engineer / LLMs</span><span class="skill-bar__pct">95%</span></div><div class="skill-bar__track"><div class="skill-bar__fill" style="--w:95%"></div></div></div>
-              <div class="skill-bar"><div class="skill-bar__label"><span>Buenas Prácticas para programación asistida por IA</span><span class="skill-bar__pct">92%</span></div><div class="skill-bar__track"><div class="skill-bar__fill" style="--w:92%"></div></div></div>
-              <div class="skill-bar"><div class="skill-bar__label"><span>QA Testing (JS / TS)</span><span class="skill-bar__pct">78%</span></div><div class="skill-bar__track"><div class="skill-bar__fill" style="--w:78%"></div></div></div>
-              <div class="skill-bar"><div class="skill-bar__label"><span>N8N / Automatización</span><span class="skill-bar__pct">85%</span></div><div class="skill-bar__track"><div class="skill-bar__fill" style="--w:85%"></div></div></div>
-            </div>
-
-            <div class="skill-group">
-              <div class="skill-group__label">
-                <i class="fa-solid fa-pen-nib"></i><span>Diseño &amp; Video</span>
-              </div>
-              <div class="skill-bar"><div class="skill-bar__label"><span>Photoshop / Illustrator</span><span class="skill-bar__pct">88%</span></div><div class="skill-bar__track"><div class="skill-bar__fill" style="--w:88%"></div></div></div>
-              <div class="skill-bar"><div class="skill-bar__label"><span>Premiere / Sony Vegas</span><span class="skill-bar__pct">83%</span></div><div class="skill-bar__track"><div class="skill-bar__fill" style="--w:83%"></div></div></div>
-            </div>
-
-            <div class="skill-group">
-              <div class="skill-group__label">
-                <i class="fa-solid fa-robot"></i><span>Robótica &amp; Hardware</span>
-              </div>
-              <div class="skill-bar"><div class="skill-bar__label"><span>Robótica con Arduino</span><span class="skill-bar__pct">70%</span></div><div class="skill-bar__track"><div class="skill-bar__fill" style="--w:70%"></div></div></div>
-              <div class="skill-bar"><div class="skill-bar__label"><span>Electrónica</span><span class="skill-bar__pct">70%</span></div><div class="skill-bar__track"><div class="skill-bar__fill" style="--w:70%"></div></div></div>
-            </div>
-
-            <div class="skill-group">
-              <div class="skill-group__label">
-                <i class="fa-solid fa-gamepad"></i><span>Desarrollo de Videojuegos</span>
-              </div>
-              <div class="skill-bar"><div class="skill-bar__label"><span>Desarrollo de Videojuegos</span><span class="skill-bar__pct">70%</span></div><div class="skill-bar__track"><div class="skill-bar__fill" style="--w:70%"></div></div></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="tech-icons" aria-label="Tecnologias">
-          <div class="tech-icon" title="HTML5"><i class="fa-brands fa-html5"></i></div>
-          <div class="tech-icon" title="CSS3"><i class="fa-brands fa-css3-alt"></i></div>
-          <div class="tech-icon" title="JavaScript"><i class="fa-brands fa-js"></i></div>
-          <div class="tech-icon" title="TypeScript"><i class="fa-solid fa-t"></i></div>
-          <div class="tech-icon" title="React"><i class="fa-brands fa-react"></i></div>
-          <div class="tech-icon" title="Python"><i class="fa-brands fa-python"></i></div>
-          <div class="tech-icon" title="Node.js"><i class="fa-brands fa-node-js"></i></div>
-          <div class="tech-icon" title="Git"><i class="fa-brands fa-git-alt"></i></div>
-          <div class="tech-icon" title="GitHub"><i class="fa-brands fa-github"></i></div>
-          <div class="tech-icon" title="Base de datos"><i class="fa-solid fa-database"></i></div>
-          <div class="tech-icon" title="Linux"><i class="fa-brands fa-linux"></i></div>
-          <div class="tech-icon" title="Robótica / Arduino"><i class="fa-solid fa-microchip"></i></div>
-          <div class="tech-icon" title="Desarrollo de Videojuegos"><i class="fa-solid fa-gamepad"></i></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══ PORTAFOLIO ══ -->
-  <section class="portfolio section" id="portafolio" aria-label="Portafolio">
-    <div class="section__header">
-      <span class="section__num mono">03</span>
-      <h2 class="section__title">Portafolio</h2>
-      <span class="section__line" aria-hidden="true"></span>
-    </div>
-
-    <div class="portfolio__filters" role="tablist" aria-label="Categorias">
-      <button class="filter-btn active" role="tab" data-filter="all"         id="filter-all"         aria-selected="true">Todos</button>
-      <button class="filter-btn"        role="tab" data-filter="programming" id="filter-programming" aria-selected="false">Programación</button>
-      <button class="filter-btn"        role="tab" data-filter="web"         id="filter-web"         aria-selected="false">Desarrollo Web</button>
-      <button class="filter-btn"        role="tab" data-filter="design"      id="filter-design"      aria-selected="false">Diseño</button>
-      <button class="filter-btn"        role="tab" data-filter="video"       id="filter-video"       aria-selected="false">Video</button>
-    </div>
-
-    <div class="portfolio__grid" id="portfolio-grid" role="tabpanel" aria-live="polite">
-      <div class="portfolio__loading" id="portfolio-loading">
-        <span class="mono">CARGANDO PROYECTOS...</span>
-        <div class="loading-bar"><div class="loading-bar__fill"></div></div>
-      </div>
-    </div>
-
-    <div class="portfolio__empty hidden" id="portfolio-empty">
-      <i class="fa-solid fa-folder-xmark"></i>
-      <p class="mono">SIN ARCHIVOS PARA ESTA CATEGORIA</p>
-    </div>
-  </section>
-
-  <!-- ══ SERVICIOS ══ -->
-  <section class="services section" id="servicios" aria-label="Servicios">
-    <div class="section__header">
-      <span class="section__num mono">04</span>
-      <h2 class="section__title">Servicios</h2>
-      <span class="section__line" aria-hidden="true"></span>
-    </div>
-
-    <div class="services__grid">
-      <article class="service-card" id="service-webdev">
-        <div class="service-card__icon"><i class="fa-solid fa-laptop-code"></i></div>
-        <div class="service-card__num mono">01</div>
-        <h3 class="service-card__title">Desarrollo Web Full Stack</h3>
-        <p class="service-card__desc">Desarrollo de sitios y aplicaciones web completas con funcionalidades CRUD, sistemas de registro y paneles de administración.</p>
-        <ul class="service-card__list">
-          <li>Landing pages y portfolios</li>
-          <li>Sistemas con autenticación</li>
-          <li>Panel de administración</li>
-          <li>Integración con bases de datos</li>
-        </ul>
-        <div class="service-card__border" aria-hidden="true"></div>
-      </article>
-
-      <article class="service-card" id="service-software">
-        <div class="service-card__icon"><i class="fa-solid fa-code"></i></div>
-        <div class="service-card__num mono">02</div>
-        <h3 class="service-card__title">Desarrollo de Software &amp; APIs</h3>
-        <p class="service-card__desc">Construcción de soluciones de software en Python, JavaScript y TypeScript. APIs REST robustas y scripts de automatización.</p>
-        <ul class="service-card__list">
-          <li>APIs REST con Node.js / Python</li>
-          <li>Scripts de automatización</li>
-          <li>Bases de datos SQL / MongoDB</li>
-          <li>QA Testing (JS / TS)</li>
-        </ul>
-        <div class="service-card__border" aria-hidden="true"></div>
-      </article>
-
-      <article class="service-card" id="service-classes">
-        <div class="service-card__icon"><i class="fa-solid fa-chalkboard-user"></i></div>
-        <div class="service-card__num mono">03</div>
-        <h3 class="service-card__title">Clases de Programacion</h3>
-        <p class="service-card__desc">Clases particulares de programación en Python, bases de datos e introducción al desarrollo web. Modalidad presencial y remota.</p>
-        <ul class="service-card__list">
-          <li>Python desde cero</li>
-          <li>Bases de datos y SQL</li>
-          <li>Introducción al desarrollo web</li>
-          <li>Clases virtuales</li>
-        </ul>
-        <div class="service-card__border" aria-hidden="true"></div>
-      </article>
-
-      <article class="service-card" id="service-design">
-        <div class="service-card__icon"><i class="fa-solid fa-pen-ruler"></i></div>
-        <div class="service-card__num mono">04</div>
-        <h3 class="service-card__title">Diseño Grafico</h3>
-        <p class="service-card__desc">Identidad visual, logotipos, banners, flyers y material grafico digital e impreso de alta calidad.</p>
-        <ul class="service-card__list">
-          <li>Identidad de marca</li>
-          <li>Diseño editorial</li>
-          <li>Publicidad digital</li>
-          <li>Photoshop y Illustrator</li>
-        </ul>
-        <div class="service-card__border" aria-hidden="true"></div>
-      </article>
-
-      <article class="service-card" id="service-video">
-        <div class="service-card__icon"><i class="fa-solid fa-clapperboard"></i></div>
-        <div class="service-card__num mono">05</div>
-        <h3 class="service-card__title">Edicion de Video</h3>
-        <p class="service-card__desc">Edicion profesional de contenido audiovisual para redes sociales, YouTube y publicidad con efectos cinematograficos.</p>
-        <ul class="service-card__list">
-          <li>Reels y Shorts</li>
-          <li>YouTube Edits</li>
-          <li>Spots publicitarios</li>
-          <li>Premiere y Sony Vegas</li>
-        </ul>
-        <div class="service-card__border" aria-hidden="true"></div>
-      </article>
-
-      <article class="service-card" id="service-tech">
-        <div class="service-card__icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
-        <div class="service-card__num mono">06</div>
-        <h3 class="service-card__title">Soporte Tecnico</h3>
-        <p class="service-card__desc">Servicio tecnico de hardware y software para computadoras y telefonos. Diagnostico, reparacion y optimizacion de sistemas.</p>
-        <ul class="service-card__list">
-          <li>Reparacion de hardware</li>
-          <li>Formateo e instalacion Linux/Windows</li>
-          <li>Optimizacion de sistema</li>
-        </ul>
-        <div class="service-card__border" aria-hidden="true"></div>
-      </article>
-    </div>
-  </section>
-
-  <!-- ══ CONTACTO ══ -->
-  <section class="contact section" id="contacto" aria-label="Contacto">
-    <div class="section__header">
-      <span class="section__num mono">05</span>
-      <h2 class="section__title">Contacto</h2>
-      <span class="section__line" aria-hidden="true"></span>
-    </div>
-
-    <div class="contact__container">
-
-      <div class="contact__terminal">
-        <div class="terminal__header">
-          <span class="terminal__dot red"></span>
-          <span class="terminal__dot yellow"></span>
-          <span class="terminal__dot green"></span>
-          <span class="terminal__title mono">CANAL_DE_COMUNICACION.exe</span>
-        </div>
-        <div class="terminal__body">
-          <div class="terminal__line"><span class="mono accent">&gt; </span><span class="mono">ESTABLECIENDO CONEXION SEGURA...</span></div>
-          <div class="terminal__line"><span class="mono accent">&gt; </span><span class="mono">ENCRIPTACION: AES-256</span></div>
-          <div class="terminal__line"><span class="mono accent">&gt; </span><span class="mono">CANAL ABIERTO. LISTO PARA TRANSMITIR.</span></div>
-          <div class="terminal__line terminal__line--blink"><span class="mono accent">&gt; </span><span class="mono" id="terminal-typing"></span><span class="cursor mono">_</span></div>
-        </div>
-
-        <div class="contact__links">
-          <a href="mailto:gabrielreina052@gmail.com" class="contact__link" id="contact-email">
-            <i class="fa-solid fa-envelope"></i><span>gabrielreina052@gmail.com</span>
-            <span class="contact__link-arrow"><i class="fa-solid fa-arrow-right"></i></span>
-          </a>
-          <a href="https://github.com/GaboDev24" target="_blank" rel="noopener" class="contact__link" id="contact-github">
-            <i class="fa-brands fa-github"></i><span>GaboDev24</span>
-            <span class="contact__link-arrow"><i class="fa-solid fa-arrow-right"></i></span>
-          </a>
-          <a href="https://www.instagram.com/gabodev24/" target="_blank" rel="noopener" class="contact__link" id="contact-instagram">
-            <i class="fa-brands fa-instagram"></i><span>gabodev24</span>
-            <span class="contact__link-arrow"><i class="fa-solid fa-arrow-right"></i></span>
-          </a>
-          <a href="/cv" download class="contact__link" id="contact-cv">
-            <i class="fa-solid fa-file-pdf"></i><span>Descargar CV</span>
-            <span class="contact__link-arrow"><i class="fa-solid fa-download"></i></span>
-          </a>
-        </div>
-      </div>
-
-      <form class="contact__form" id="contact-form" novalidate>
-        <div class="form-group">
-          <label class="form-label mono" for="contact-name">// IDENTIFICATE</label>
-          <input class="form-input" type="text" id="contact-name" name="name" placeholder="Nombre completo" required autocomplete="name"/>
-          <span class="form-focus-bar"></span>
-        </div>
-        <div class="form-group">
-          <label class="form-label mono" for="contact-email">// CORREO DE RESPUESTA</label>
-          <input class="form-input" type="email" id="contact-email" name="email" placeholder="Email" required autocomplete="email"/>
-          <span class="form-focus-bar"></span>
-        </div>
-        <div class="form-group">
-          <label class="form-label mono" for="contact-subject">// ASUNTO DEL MENSAJE</label>
-          <input class="form-input" type="text" id="contact-subject" name="subject" placeholder="Asunto"/>
-          <span class="form-focus-bar"></span>
-        </div>
-        <div class="form-group">
-          <label class="form-label mono" for="contact-message">// TRANSMITIR MENSAJE</label>
-          <textarea class="form-input form-textarea" id="contact-message" name="message" placeholder="Mensaje..." rows="5" required></textarea>
-          <span class="form-focus-bar"></span>
-        </div>
-        <button type="submit" class="btn btn--primary btn--full" id="btn-send">
-          <i class="fa-solid fa-paper-plane"></i>
-          <span>Enviar Mensaje</span>
-          <span class="btn__glitch" aria-hidden="true"></span>
-        </button>
-        <div class="form-status" id="form-status" aria-live="polite"></div>
-      </form>
-
-    </div>
-  </section>
-
-  <!-- ══ FOOTER ══ -->
-  <footer class="footer" role="contentinfo">
-    <div class="footer__top">
-      <span class="footer__logo">GABO<span class="accent">DEV</span></span>
-      <div class="footer__sep" aria-hidden="true"></div>
-      <span class="footer__tagline mono">// FULL STACK DEVELOPER //</span>
-    </div>
-    <div class="footer__bottom">
-      <span class="mono footer__copy">&copy; 2026 Gabriel Leandro Reina — GaboDev</span>
-      <div class="footer__links">
-        <a href="https://github.com/GaboDev24"         target="_blank" rel="noopener" id="footer-github"    aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-        <a href="https://www.instagram.com/gabodev24/" target="_blank" rel="noopener" id="footer-instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-        <a href="/cv" download id="footer-cv" aria-label="Descargar CV"><i class="fa-solid fa-file-pdf"></i></a>
-      </div>
-    </div>
-    <div class="footer__admin">
-      <a href="/admin/login" class="footer__admin-link mono" id="admin-link">
-        <i class="fa-solid fa-lock"></i> ADMIN
-      </a>
-    </div>
-  </footer>
-
-  <!-- Modal de proyecto -->
-  <div class="modal" id="project-modal" role="dialog" aria-modal="true" aria-label="Detalle del proyecto" hidden>
-    <div class="modal__backdrop" id="modal-backdrop"></div>
-    <div class="modal__box">
-      <button class="modal__close" id="modal-close" aria-label="Cerrar">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-      <div class="modal__media"   id="modal-media"></div>
-      <div class="modal__content">
-        <span class="modal__category mono" id="modal-category"></span>
-        <h3  class="modal__title"         id="modal-title"></h3>
-        <p   class="modal__desc"          id="modal-desc"></p>
-        <div class="modal__tags"          id="modal-tags"></div>
-        <div class="modal__actions" style="display:flex;gap:0.8rem;flex-wrap:wrap;margin-top:1rem">
-          <a class="btn btn--primary" id="modal-link" href="#" target="_blank" rel="noopener" style="display:none">
-            <i class="fa-solid fa-arrow-up-right-from-square"></i> Ver Proyecto
-          </a>
-          <a class="btn btn--outline" id="modal-github" href="#" target="_blank" rel="noopener" style="display:none">
-            <i class="fa-brands fa-github"></i> Ver en GitHub
-          </a>
-        </div>
-      </div>
     </div>
   </div>
 
-  <!-- Modal Lightbox para Vistas Previas de Trabajo -->
-  <div class="modal" id="preview-lightbox" role="dialog" aria-modal="true" aria-label="Vista previa de trabajo ampliada" hidden>
-    <div class="modal__backdrop" id="preview-lightbox-backdrop"></div>
-    <div class="modal__box preview-lightbox__box">
-      <button class="modal__close" id="preview-lightbox-close" aria-label="Cerrar">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-      <div class="preview-lightbox__img-wrap">
-        <img id="preview-lightbox-img" src="" alt="Vista previa ampliada"/>
-      </div>
-      <div class="preview-lightbox__info">
-        <h3 id="preview-lightbox-title" class="preview-lightbox__title mono"></h3>
-        <p id="preview-lightbox-sub" class="preview-lightbox__sub"></p>
-        <a id="preview-lightbox-link" href="#" target="_blank" rel="noopener" class="btn btn--primary" style="display:none;margin-top:.8rem">
-          <i class="fa-solid fa-arrow-up-right-from-square"></i> <span>Ver Detalles / Demo</span>
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <script src="main.js"></script>
+  <script src="/main.js"></script>
 </body>
 </html>

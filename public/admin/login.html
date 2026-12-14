@@ -4,62 +4,79 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>GaboDev | Admin Login</title>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    :root{--red:#D90429;--black:#000;--dark:#0d0d0d;--gray:#1c1c1c;--mono:'Share Tech Mono',monospace}
-    body{min-height:100vh;background:var(--black);color:#fff;font-family:'Rajdhani',sans-serif;display:flex;align-items:center;justify-content:center;overflow:hidden}
-    .scanlines{position:fixed;inset:0;pointer-events:none;z-index:999;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.08) 2px,rgba(0,0,0,.08) 4px)}
-
-    .login-wrap{position:relative;z-index:1;width:100%;max-width:420px;padding:2rem}
-    .login-logo{text-align:center;margin-bottom:2rem}
-    .login-logo span{font-family:'Bebas Neue',sans-serif;font-size:3rem;letter-spacing:.1em}
-    .login-logo span em{color:var(--red);font-style:normal}
-    .login-logo p{font-family:var(--mono);font-size:.6rem;letter-spacing:.3em;color:#444;margin-top:.2rem}
-
-    .login-card{background:var(--dark);border:1px solid rgba(217,4,41,.25);padding:2.5rem;
-      clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,20px 100%,0 calc(100% - 20px))}
-
-    .login-card h2{font-family:var(--mono);font-size:.7rem;letter-spacing:.25em;color:var(--red);margin-bottom:1.5rem}
-
-    .form-group{margin-bottom:1.2rem;position:relative}
-    .form-group label{display:block;font-family:var(--mono);font-size:.58rem;letter-spacing:.2em;color:#555;margin-bottom:.4rem}
-    .form-group input{width:100%;background:rgba(255,255,255,.04);border:none;border-bottom:1px solid rgba(255,255,255,.12);
-      padding:.7rem .2rem;color:#fff;font-family:'Rajdhani',sans-serif;font-size:1rem;outline:none;transition:border-color .3s}
-    .form-group input:focus{border-bottom-color:var(--red)}
-
-    .btn-login{width:100%;padding:.9rem;background:var(--red);color:#fff;border:none;cursor:pointer;
-      font-family:'Rajdhani',sans-serif;font-size:1rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
-      clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
-      transition:background .3s,box-shadow .3s;margin-top:.5rem}
-    .btn-login:hover{background:#9b0320;box-shadow:0 0 30px rgba(217,4,41,.3)}
-
-    .error-msg{font-family:var(--mono);font-size:.68rem;color:var(--red);letter-spacing:.1em;
-      margin-top:1rem;text-align:center;min-height:1.2rem}
-
-    .back-link{display:block;text-align:center;margin-top:1.5rem;font-family:var(--mono);
-      font-size:.6rem;letter-spacing:.2em;color:#444;transition:color .3s}
+    :root{--red:#D60000;--black:#000;--panel:#F8F8F8;--mono:'Share Tech Mono',monospace}
+    body{
+      min-height:100vh;
+      background:#EFEFEF url('/img/fondo-web.png') center / cover no-repeat;
+      color:#111;
+      font-family:'Rajdhani',sans-serif;
+      display:flex;align-items:center;justify-content:center;
+      padding:1.5rem;
+    }
+    .login-shell{
+      width:100%;max-width:540px;
+      background:var(--panel);
+      border:2px solid var(--black);
+      display:grid;grid-template-columns:82px 1fr;
+      box-shadow:0 20px 60px rgba(0,0,0,.15);
+    }
+    .login-brand{
+      background:#fff;border-right:2px solid var(--black);
+      display:flex;align-items:center;justify-content:center;padding:14px 8px;
+    }
+    .login-brand img{width:56px;max-height:320px;object-fit:contain}
+    .login-card{padding:2rem 2.2rem}
+    .login-head{
+      display:flex;align-items:center;justify-content:space-between;
+      border-bottom:2px solid var(--black);padding-bottom:.8rem;margin-bottom:1.4rem;
+    }
+    .login-head h1{
+      font-family:'Barlow Condensed',sans-serif;font-size:2rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+    }
+    .login-head span{
+      font-family:'Barlow Condensed',sans-serif;font-size:2.6rem;font-weight:800;color:var(--red);line-height:.85;
+    }
+    .login-card h2{font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;color:var(--red);margin-bottom:1.3rem}
+    .form-group{margin-bottom:1.1rem}
+    .form-group label{display:block;font-family:var(--mono);font-size:.65rem;letter-spacing:.18em;color:#555;margin-bottom:.35rem}
+    .form-group input{
+      width:100%;background:#fff;border:1px solid rgba(0,0,0,.28);
+      padding:.7rem .85rem;color:#111;font-family:'Rajdhani',sans-serif;font-size:1rem;outline:none;transition:border-color .25s
+    }
+    .form-group input:focus{border-color:var(--red)}
+    .btn-login{
+      width:100%;padding:.85rem;background:var(--red);color:#fff;border:none;cursor:pointer;
+      font-family:'Barlow Condensed',sans-serif;font-size:1.25rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+      transition:background .2s;margin-top:.5rem
+    }
+    .btn-login:hover{background:#a90000}
+    .error-msg{font-family:var(--mono);font-size:.72rem;color:var(--red);letter-spacing:.08em;margin-top:.9rem;text-align:center;min-height:1.2rem}
+    .back-link{display:block;text-align:center;margin-top:1.2rem;font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;color:#555;text-decoration:none;transition:color .2s}
     .back-link:hover{color:var(--red)}
     .back-link i{margin-right:.4rem}
-
-    /* red glow bg */
-    .glow-orb{position:fixed;width:400px;height:400px;border-radius:50%;
-      background:radial-gradient(circle,rgba(217,4,41,.12) 0%,transparent 70%);
-      top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:0}
+    @media(max-width:520px){
+      .login-shell{grid-template-columns:1fr}
+      .login-brand{display:none}
+    }
   </style>
 </head>
 <body>
-  <div class="scanlines"></div>
-  <div class="glow-orb"></div>
-
-  <div class="login-wrap">
-    <div class="login-logo">
-      <span>GABO<em>DEV</em></span>
-      <p>// ADMIN ACCESS //</p>
-    </div>
+  <div class="login-shell">
+    <aside class="login-brand">
+      <img src="/img/logo-mgs.png" alt="GABODEV! Programador"/>
+    </aside>
 
     <div class="login-card">
+      <div class="login-head">
+        <h1>Admin Access</h1>
+        <span>!</span>
+      </div>
       <h2>// AUTHENTICATION REQUIRED</h2>
 
       <div class="form-group">
@@ -76,9 +93,9 @@
       </button>
 
       <div class="error-msg" id="login-error"></div>
-    </div>
 
-    <a href="/" class="back-link"><i class="fa-solid fa-arrow-left"></i> VOLVER AL PORTFOLIO</a>
+      <a href="/" class="back-link"><i class="fa-solid fa-arrow-left"></i> VOLVER AL PORTFOLIO</a>
+    </div>
   </div>
 
   <script>

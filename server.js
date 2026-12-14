@@ -394,12 +394,14 @@ app.delete('/admin/api/work-previews/:id', requireAuth, async (req, res) => {
 });
 
 /* ══════════════════════════════════════════════════════
-   CV DOWNLOAD
+   CV INLINE VIEWER
 ══════════════════════════════════════════════════════ */
 app.get('/cv', (req, res) => {
   const cvPath = path.join(__dirname, 'CV.pdf');
-  res.download(cvPath, 'GaboDev-CV.pdf', err => {
-    if (err) res.status(404).json({ error: 'CV no encontrado' });
+  res.setHeader('Content-Type', 'application/pdf');
+  res.setHeader('Content-Disposition', 'inline; filename="GaboDev-CV.pdf"');
+  res.sendFile(cvPath, err => {
+    if (err && !res.headersSent) res.status(404).json({ error: 'CV no encontrado' });
   });
 });
 

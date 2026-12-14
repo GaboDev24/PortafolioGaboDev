@@ -9,7 +9,7 @@ Documentación técnica y contextual integral del proyecto **GaboDev Portfolio**
 **GaboDev Portfolio** es el sitio web de portafolio profesional de **Gabriel Leandro Reina (GaboDev)**, Programador Web y Desarrollador de Software Full Stack.
 
 - **URL en Producción**: [portafolio-gabo-dev.vercel.app](https://portafolio-gabo-dev.vercel.app)
-- **Concepto Visual & Estética**: Inspirado en la interfaz táctica y HUD militar/tecnológico de *Metal Gear Solid*, con acabados sci-fi, efectos glitch, scanlines, retícula de apuntado interactiva, modo claro por defecto y modo oscuro conmutables, tipografías condensadas y un diseño de alto impacto visual sin depender de frameworks pesados en el cliente.
+- **Concepto Visual & Estética (v3.0.0)**: Rediseñado como el menú interactivo de *Metal Gear Solid Master Collection*: experiencia de pantallas por estado (`#inicio` → `#menu` → submenús) sobre un lienzo base de **1920×1080** escalado proporcionalmente en escritorio y apilado en móvil (`< 768px`), en modo claro único (`#FFFFFF` / `#F8F8F8` / `#D60000`).
 - **Capacidades Dinámicas**: Cuenta con una API REST en Node.js/Express conectada a MongoDB Atlas para gestionar proyectos dinámicamente y Cloudinary para almacenamiento y optimización de activos multimedia (imágenes y videos). Además, incluye un panel de administración protegido por autenticación para crear, editar y eliminar proyectos sin modificar el código fuente.
 
 ---
@@ -65,9 +65,16 @@ PortafolioGaboDev/
 │   ├── 404.html                 # Página de error 404 personalizada con temática táctica
 │   │
 │   ├── img/                     # Recursos gráficos locales
-│   │   ├── foto.jpg             # Fotografía de perfil para el dossier
-│   │   ├── negro.png            # Logo oscuro para modo claro
-│   │   └── logo blanco.png      # Logo blanco para modo oscuro
+│   │   ├── retrato.png          # Retrato en tinta/acuarela (1672x941)
+│   │   ├── logo-mgs.png         # Logo vertical GABODEV! + PROGRAMADOR (244x1026)
+│   │   ├── fondo-web.png        # Textura de telaraña con rocío (1920x1080)
+│   │   ├── foto.jpg             # Fotografía de perfil (legado/admin)
+│   │   ├── negro.png            # Logo oscuro (legado)
+│   │   └── logo blanco.png      # Logo blanco (legado)
+│   │
+│   ├── audio/                   # Recursos de audio del menú
+│   │   ├── presionar-start.wav  # SFX al pulsar para entrar desde #inicio
+│   │   └── musica.wav           # Música de fondo en loop tras entrar al menú
 │   │
 │   └── admin/                   # Interfaz del panel de administración
 │       ├── index.html           # Dashboard administrativo (CRUD de proyectos, métricas)
@@ -166,7 +173,7 @@ const workPreviewSchema = new mongoose.Schema({
 | `GET` | `/api/projects` | Retorna lista de proyectos filtrable por `?category=<cat>`. Ordenado por `order: 1, createdAt: -1` con array `images` listo para carrusel |
 | `GET` | `/api/projects/featured` | Retorna los primeros 6 proyectos marcados como destacados (`featured: true`) |
 | `GET` | `/api/work-previews` | Retorna lista de vistas previas de trabajo para el carrusel de reconocimiento entre Hero y Sobre Mí |
-| `GET` | `/cv` | Descarga directa de `CV.pdf` nombrado como `GaboDev-CV.pdf` |
+| `GET` | `/cv` | Sirve `CV.pdf` en línea (`Content-Disposition: inline; filename="GaboDev-CV.pdf"`) para visor embebido |
 | `ALL` | `*` | Captura rutas inexistentes y sirve la página personalizada `public/404.html` (código 404) |
 
 ### Rutas de Autenticación de Administrador
@@ -192,30 +199,29 @@ const workPreviewSchema = new mongoose.Schema({
 
 ---
 
-## 7. Sistema de Diseño y Frontend
+## 7. Sistema de Diseño, Pantallas y Controles (v3.0.0)
 
 ### Paleta y Variables de Estilo (`public/styles.css`)
-El diseño opera con un sistema semántico de variables CSS controlado por el atributo `data-theme` en el elemento `<html>`:
+Modo claro único muestreado de las referencias MGS Master Collection:
+- `--mgs-red: #D60000` (barra lateral, logo, acentos) / `--mgs-red-active: #D00204` / `--mgs-red-tick: #D90003`
+- `--mgs-white: #FFFFFF` (fondo pantalla de título)
+- `--mgs-panel: #F8F8F8` (panel menú principal) / `--mgs-panel-proj: #DCDCDA` (panel submenús)
+- `--mgs-black: #000000` (divisores, bordes, tarjetas de proyecto)
 
-- **Acento Principal**: `--red: #D90429` (rojo táctico)
-- **Modo Claro (Default)**:
-  - Fondo principal: `#f4f4f6`
-  - Fondo alternativo/tarjetas: `#ffffff`
-  - Texto principal: `#111113`
-  - Bordes y líneas tácticas: acentos oscuros de bajo contraste
-- **Modo Oscuro**:
-  - Fondo principal: `#070709`
-  - Fondo alternativo/tarjetas: `#0e0e13`
-  - Texto principal: `#e8e8ee`
-  - Acentos de neón sutiles y scanlines
+### Arquitectura de Pantallas (Hash Router)
+- `#inicio`: Pantalla de título ("PULSA UN BOTÓN") con retrato, franjas de versión y barra roja pulsante.
+- `#menu`: Menú principal con logo a la izquierda, textura de telaraña, cabecera "Programando desde 2022", emblema rotatorio, biografía y 6 opciones.
+- `#proyectos`: Selección de proyecto con carga desde `GET /api/projects`, filtros por categoría, vista previa en tiempo real y modal de detalle.
+- `#formacion`: Educación, Títulos, Certificaciones, Idiomas y Experiencia navegables por pestañas (`←` / `→`).
+- `#habilidades`: Barras animadas por categoría + chips de hardware/infraestructura + habilidades blandas.
+- `#servicios`: 6 tarjetas de servicios (incluyendo Clases Particulares de Programación).
+- `#cv`: Visor embebido (`<iframe>` a `/cv#view=FitH`) con botón alternativo "Abrir CV" para móviles.
+- `#contacto`: Terminal con máquina de escribir, datos del CV, enlaces directos y formulario.
 
-### Componentes y Efectos Visuales
-1. **Targeting Reticle**: Retícula circular interactiva que sigue el cursor en la sección Hero (`#target-reticle`).
-2. **Hero Parallax**: Desplazamiento reactivo del logo central al mover el cursor por la pantalla.
-3. **Ink Background**: Fondo con movimiento sutil en scroll simulando tinta o camuflaje.
-4. **Barras de Habilidades Dinámicas**: Animadas mediante `IntersectionObserver` que detecta la entrada en viewport y transiciona el ancho `--w` de las barras.
-5. **Terminal Interactiva**: Efecto de máquina de escribir cíclico en la sección de contacto (`#terminal-typing`).
-6. **Modal de Detalle**: Diálogo emergente accesible vía clic en cualquier tarjeta del portafolio o tecla `Esc`, con detección inteligente de reproductores de YouTube o videos HTML5 nativos.
+### Animaciones, Audio y Atajos de Teclado
+- **Transiciones**: Destello + barrido rojo (`.mgs-wipe`), viaje del logo derecha → izquierda, glitch de entrada en `2022`, cascada escalonada de opciones, crossfade + zoom en vista previa de proyectos. Soporta `prefers-reduced-motion`.
+- **Audio**: `presionar-start.wav` al entrar desde `#inicio`; `musica.wav` en loop al entrar a `#menu`; botón discreto `AUDIO: ON / OFF`.
+- **Teclado**: `↑ / ↓` mover selección, `Enter` confirmar / abrir detalle, `← / →` cambiar categoría o pestaña, `Esc / Backspace` volver atrás, cualquier tecla entra desde `#inicio`.
 
 ---
 
