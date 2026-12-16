@@ -832,9 +832,22 @@ window.addEventListener('wheel', e => {
 }, { passive: true });
 
 /* ══════════════════════════════════════════════════
-   10. INICIALIZACIÓN
+   10. HABILIDADES (10 CUADROS POR NIVEL) & INIT
 ══════════════════════════════════════════════════ */
+function initSkillPips() {
+  document.querySelectorAll('#view-habilidades .skill-row').forEach(row => {
+    const level = Math.max(0, Math.min(10, parseInt(row.dataset.level || '0', 10)));
+    const pipsEl = row.querySelector('.skill-pips');
+    if (!pipsEl) return;
+    pipsEl.innerHTML = Array.from({ length: 10 }, (_, i) => {
+      const cls = i < level ? 'skill-pip filled' : 'skill-pip';
+      return `<span class="${cls}" style="--i:${i}"></span>`;
+    }).join('');
+  });
+}
+
 (function init() {
+  initSkillPips();
   const initial = getHashScreen();
   navigateTo(initial, { pushHash: false, withWipe: false });
 })();

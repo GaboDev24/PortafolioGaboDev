@@ -101,7 +101,7 @@ a {
   transition: opacity 0.45s ease;
 }
 
-body[data-screen="menu"] .stage-bg__web {
+body:not([data-screen="inicio"]):not([data-screen="proyectos"]) .stage-bg__web {
   opacity: 1;
 }
 
@@ -116,7 +116,7 @@ body[data-screen="menu"] .stage-bg__web {
   transition: opacity 0.35s ease;
 }
 
-body:not([data-screen="inicio"]):not([data-screen="menu"]) .stage-bg__black {
+body[data-screen="proyectos"] .stage-bg__black {
   opacity: 1;
 }
 
@@ -126,10 +126,10 @@ body:not([data-screen="inicio"]):not([data-screen="menu"]) .stage-bg__black {
   top: 0;
   width: 98px;
   height: 1080px;
-  background: var(--mgs-panel-alt);
-  border-left: 1px solid rgba(0, 0, 0, 0.25);
+  background: transparent;
+  border-left: none;
   opacity: 0;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.35s ease, background 0.35s ease;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -142,6 +142,16 @@ body:not([data-screen="inicio"]):not([data-screen="menu"]) .stage-bg__black {
   position: absolute;
   inset: 0;
   background: url('/img/fondo-web.png') center / cover no-repeat;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+body[data-screen="proyectos"] .stage-bg__gray-col {
+  background: var(--mgs-panel-alt);
+  border-left: 1px solid rgba(0, 0, 0, 0.25);
+}
+
+body[data-screen="proyectos"] .stage-bg__gray-col::before {
   opacity: 0.28;
 }
 
@@ -343,12 +353,12 @@ body[data-screen="inicio"] .stage-portrait {
   animation: portraitEnter 0.9s var(--ease-mgs) both;
 }
 
-body[data-screen="menu"] .stage-portrait {
+body:not([data-screen="inicio"]):not([data-screen="proyectos"]) .stage-portrait {
   left: -35px;
   opacity: 1;
 }
 
-body:not([data-screen="inicio"]):not([data-screen="menu"]) .stage-portrait {
+body[data-screen="proyectos"] .stage-portrait {
   left: -35px;
   opacity: 0;
 }
@@ -1180,21 +1190,23 @@ body[data-screen="menu"] .mgs-menu__item:nth-child(6) { animation-delay: 0.36s; 
   color: var(--mgs-red);
 }
 
-.skill-row__track {
-  height: 6px;
-  background: rgba(0, 0, 0, 0.12);
-  overflow: hidden;
+.skill-pips {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 5px;
 }
 
-.skill-row__fill {
-  height: 100%;
-  width: 0;
-  background: linear-gradient(90deg, #8b0000, var(--mgs-red));
-  transition: width 0.9s var(--ease-mgs);
+.skill-pip {
+  height: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.32);
+  background: rgba(0, 0, 0, 0.06);
+  transition: background 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+  transition-delay: calc(var(--i, 0) * 35ms);
 }
 
-#view-habilidades.active.animate-bars .skill-row__fill {
-  width: var(--w);
+#view-habilidades.active.animate-bars .skill-pip.filled {
+  background: var(--mgs-red);
+  border-color: var(--mgs-red);
 }
 
 .chips-grid {
